@@ -1,0 +1,472 @@
+/* ============================================
+   REAL-TIME MESSENGER - Dark Neon UI
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-neon: #00ff88;
+    --secondary-neon: #00ccff;
+    --accent-neon: #ff00ff;
+    --bg-dark: #0a0e27;
+    --bg-darker: #05070f;
+    --text-primary: #e0e0e0;
+    --text-secondary: #a0a0a0;
+    --border-color: #1a1f3a;
+    --shadow-neon: 0 0 20px rgba(0, 255, 136, 0.3);
+    --shadow-blue: 0 0 20px rgba(0, 204, 255, 0.3);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, var(--bg-darker) 0%, var(--bg-dark) 100%);
+    color: var(--text-primary);
+    overflow: hidden;
+    position: relative;
+}
+
+/* ============================================
+   BACKGROUND EFFECTS
+   ============================================ */
+
+.background-grid {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        linear-gradient(rgba(0, 255, 136, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 136, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.background-glow {
+    position: fixed;
+    top: -50%;
+    right: -50%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(0, 255, 136, 0.1) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 1;
+    animation: glowPulse 6s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+/* ============================================
+   MESSENGER CONTAINER
+   ============================================ */
+
+.messenger-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: var(--bg-dark);
+    border: 2px solid var(--border-color);
+    box-shadow: inset 0 0 40px rgba(0, 255, 136, 0.1),
+                0 0 60px rgba(0, 204, 255, 0.15);
+    position: relative;
+    z-index: 10;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+
+.messenger-header {
+    padding: 20px 25px;
+    border-bottom: 2px solid var(--border-color);
+    background: linear-gradient(180deg, rgba(10, 14, 39, 0.8) 0%, transparent 100%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+}
+
+.header-title {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    background: linear-gradient(90deg, var(--primary-neon), var(--secondary-neon));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-transform: uppercase;
+}
+
+.neon-glow {
+    display: inline-block;
+    animation: rotate 3s linear infinite;
+    color: var(--primary-neon);
+    text-shadow: 0 0 10px var(--primary-neon);
+}
+
+@keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.header-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-left: auto;
+}
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+    background: var(--primary-neon);
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 8px var(--primary-neon), inset 0 0 4px rgba(0, 255, 136, 0.5);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 0 8px var(--primary-neon), inset 0 0 4px rgba(0, 255, 136, 0.5); }
+    50% { box-shadow: 0 0 16px var(--primary-neon), inset 0 0 8px rgba(0, 255, 136, 0.8); }
+}
+
+/* ============================================
+   CHAT WINDOW
+   ============================================ */
+
+.chat-window {
+    flex: 1;
+    overflow-y: auto;
+    padding: 30px 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    scroll-behavior: smooth;
+}
+
+.chat-window::-webkit-scrollbar {
+    width: 8px;
+}
+
+.chat-window::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.chat-window::-webkit-scrollbar-thumb {
+    background: var(--primary-neon);
+    border-radius: 4px;
+    box-shadow: 0 0 10px var(--primary-neon);
+}
+
+.message-group {
+    display: flex;
+    animation: fadeInUp 0.5s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-width: 70%;
+    animation: slideIn 0.4s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.bot-message {
+    align-items: flex-start;
+}
+
+.bot-message .message-content {
+    background: linear-gradient(135deg, rgba(0, 204, 255, 0.1) 0%, rgba(0, 255, 136, 0.1) 100%);
+    border: 1px solid rgba(0, 255, 136, 0.3);
+    border-radius: 12px;
+    padding: 12px 16px;
+    box-shadow: 0 0 15px rgba(0, 255, 136, 0.1);
+}
+
+.user-message {
+    align-items: flex-end;
+    margin-left: auto;
+}
+
+.user-message .message-content {
+    background: linear-gradient(135deg, rgba(255, 0, 255, 0.1) 0%, rgba(0, 204, 255, 0.1) 100%);
+    border: 1px solid rgba(0, 204, 255, 0.4);
+    border-radius: 12px;
+    padding: 12px 16px;
+    box-shadow: 0 0 15px rgba(0, 204, 255, 0.2);
+}
+
+.message-content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.message-content p {
+    font-size: 14px;
+    line-height: 1.5;
+    word-wrap: break-word;
+}
+
+.message-time {
+    font-size: 11px;
+    color: var(--text-secondary);
+    letter-spacing: 0.5px;
+}
+
+.bot-message .message-time {
+    margin-left: 16px;
+}
+
+.user-message .message-time {
+    margin-right: 16px;
+}
+
+/* ============================================
+   INPUT AREA
+   ============================================ */
+
+.input-area {
+    padding: 20px 25px;
+    border-top: 2px solid var(--border-color);
+    background: linear-gradient(180deg, transparent 0%, rgba(10, 14, 39, 0.8) 100%);
+}
+
+.input-wrapper {
+    display: flex;
+    gap: 12px;
+    align-items: flex-end;
+    margin-bottom: 15px;
+}
+
+.message-input {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.4);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-primary);
+    padding: 12px 16px;
+    font-family: inherit;
+    font-size: 14px;
+    resize: none;
+    transition: all 0.3s ease;
+    max-height: 100px;
+}
+
+.message-input:focus {
+    outline: none;
+    border-color: var(--secondary-neon);
+    box-shadow: 0 0 15px rgba(0, 204, 255, 0.3),
+                inset 0 0 15px rgba(0, 204, 255, 0.05);
+    background: rgba(0, 204, 255, 0.05);
+}
+
+.message-input::placeholder {
+    color: var(--text-secondary);
+}
+
+.send-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, var(--primary-neon) 0%, var(--secondary-neon) 100%);
+    color: var(--bg-dark);
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 13px;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    box-shadow: 0 0 15px rgba(0, 255, 136, 0.3);
+    white-space: nowrap;
+    min-height: 48px;
+}
+
+.send-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px rgba(0, 255, 136, 0.5),
+                0 5px 20px rgba(0, 255, 136, 0.2);
+    background: linear-gradient(135deg, var(--secondary-neon) 0%, var(--primary-neon) 100%);
+}
+
+.send-button:active {
+    transform: translateY(0);
+    box-shadow: 0 0 15px rgba(0, 255, 136, 0.3);
+}
+
+.send-icon {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.send-text {
+    display: none;
+}
+
+/* ============================================
+   TYPING INDICATOR
+   ============================================ */
+
+.typing-indicator {
+    display: none;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 0;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.typing-indicator.active {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.typing-indicator span {
+    width: 6px;
+    height: 6px;
+    background: var(--secondary-neon);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--secondary-neon);
+    animation: bounce 1.4s ease-in-out infinite;
+}
+
+.typing-indicator span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.typing-indicator span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes bounce {
+    0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: 0.6;
+    }
+    30% {
+        transform: translateY(-8px);
+        opacity: 1;
+    }
+}
+
+.typing-indicator p {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-left: 8px;
+    letter-spacing: 0.5px;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 768px) {
+    .messenger-container {
+        max-width: 100%;
+        border: none;
+        border-radius: 0;
+    }
+
+    .header-title {
+        font-size: 20px;
+    }
+
+    .header-status {
+        font-size: 10px;
+    }
+
+    .message {
+        max-width: 85%;
+    }
+
+    .chat-window {
+        padding: 20px 15px;
+        gap: 15px;
+    }
+
+    .input-area {
+        padding: 15px;
+    }
+
+    .send-text {
+        display: inline;
+    }
+
+    .send-button {
+        padding: 10px 20px;
+        font-size: 12px;
+        min-height: 44px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-title {
+        font-size: 18px;
+        letter-spacing: 2px;
+    }
+
+    .message {
+        max-width: 90%;
+    }
+
+    .message-content {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+
+    .send-button {
+        padding: 8px 16px;
+    }
+}

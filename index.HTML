@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-time Messenger | Dark Neon UI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="messenger-container">
+        <!-- Header -->
+        <header class="messenger-header">
+            <div class="header-content">
+                <h1 class="header-title">
+                    <span class="neon-glow">✦</span> NeoChat
+                </h1>
+                <p class="header-status">
+                    <span class="status-indicator"></span> Online
+                </p>
+            </div>
+        </header>
+
+        <!-- Chat Window -->
+        <div class="chat-window" id="chatWindow">
+            <div class="message-group">
+                <div class="message bot-message">
+                    <div class="message-content">
+                        <p>Hey! Welcome to NeoChat 🚀</p>
+                    </div>
+                    <span class="message-time">10:30 AM</span>
+                </div>
+            </div>
+
+            <div class="message-group">
+                <div class="message bot-message">
+                    <div class="message-content">
+                        <p>This is a real-time messaging interface with a dark neon aesthetic.</p>
+                    </div>
+                    <span class="message-time">10:31 AM</span>
+                </div>
+            </div>
+
+            <div class="message-group">
+                <div class="message user-message">
+                    <div class="message-content">
+                        <p>That's awesome! Looking good! 💯</p>
+                    </div>
+                    <span class="message-time">10:32 AM</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Message Input Area -->
+        <div class="input-area">
+            <div class="input-wrapper">
+                <textarea 
+                    id="messageInput" 
+                    class="message-input" 
+                    placeholder="Type your message... (Press Enter to send)"
+                    rows="3"
+                ></textarea>
+                <button class="send-button" id="sendButton">
+                    <span class="send-icon">→</span>
+                    <span class="send-text">Send</span>
+                </button>
+            </div>
+            <div class="typing-indicator" id="typingIndicator">
+                <span></span><span></span><span></span>
+                <p>Someone is typing...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ambient Background -->
+    <div class="background-grid"></div>
+    <div class="background-glow"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
